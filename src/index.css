@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ink-black text-gray-100 font-chinese;
+  }
+}
+
+@layer utilities {
+  .card-shadow {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  }
+  
+  .card-glow-gold {
+    box-shadow: 0 0 20px rgba(201, 169, 97, 0.5);
+  }
+  
+  .card-glow-silver {
+    box-shadow: 0 0 20px rgba(184, 184, 184, 0.5);
+  }
+  
+  .card-glow-bronze {
+    box-shadow: 0 0 20px rgba(205, 127, 50, 0.5);
+  }
+}

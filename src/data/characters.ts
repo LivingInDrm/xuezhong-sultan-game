@@ -1,0 +1,123 @@
+import { Character } from '@/types/game';
+
+export const characters: Record<string, Character> = {
+  laohuang: {
+    id: 'laohuang',
+    name: '老黄（剑九黄）',
+    type: 'character',
+    tier: 'gold',
+    description: '昔日天下第二剑客，北凉王府忠心护卫。剑气六千里，一剑可破万军。',
+    attributes: {
+      martial: 10,
+      strategy: 5,
+      virtue: 8,
+    },
+    loyalty: 100,
+    affection: 80,
+    level: 10,
+    tags: ['剑客', '护卫', '忠诚'],
+    specialAbility: '剑气六千里：战斗类事件成功率+30%',
+    abilities: [{
+      id: 'sword_qi',
+      name: '剑气六千里',
+      description: '以无敌剑气横扫千军',
+      effect: 'combat_bonus_30',
+    }],
+  },
+  
+  jiangni: {
+    id: 'jiangni',
+    name: '姜泥',
+    type: 'character',
+    tier: 'gold',
+    description: '西楚亡国公主，身负血海深仇。持大凉龙雀双刀，武艺高强。',
+    attributes: {
+      martial: 7,
+      strategy: 6,
+      virtue: 3,
+    },
+    loyalty: 70,
+    affection: 30,
+    level: 7,
+    tags: ['复仇', '西楚', '刀客'],
+    specialAbility: '大凉龙雀：可执行暗杀任务，成功率极高',
+    abilities: [{
+      id: 'assassination',
+      name: '暗杀',
+      description: '悄无声息地取敌首级',
+      effect: 'assassination_high_success',
+    }],
+  },
+  
+  xuzhihu: {
+    id: 'xuzhihu',
+    name: '徐脂虎',
+    type: 'character',
+    tier: 'silver',
+    description: '北凉长女，机敏果决，深谙内务管理。',
+    attributes: {
+      martial: 5,
+      strategy: 8,
+      virtue: 6,
+    },
+    loyalty: 90,
+    affection: 50,
+    level: 6,
+    tags: ['家族', '谋略', '管家'],
+    specialAbility: '内务总管：每天被动获得20两银子',
+    abilities: [{
+      id: 'income',
+      name: '内务总管',
+      description: '精通财务管理',
+      effect: 'daily_gold_20',
+    }],
+  },
+  
+  qingniao: {
+    id: 'qingniao',
+    name: '青鸟',
+    type: 'character',
+    tier: 'silver',
+    description: '北凉密探首领，情报网络遍布天下。',
+    attributes: {
+      martial: 6,
+      strategy: 8,
+      virtue: 5,
+    },
+    loyalty: 85,
+    affection: 40,
+    level: 7,
+    tags: ['情报', '暗杀', '忠诚'],
+    specialAbility: '千里眼：每3天自动获得1张随机情报卡',
+    abilities: [{
+      id: 'intelligence',
+      name: '千里眼',
+      description: '掌握天下情报',
+      effect: 'intel_card_every_3_days',
+    }],
+  },
+  
+  wenhua: {
+    id: 'wenhua',
+    name: '温华',
+    type: 'character',
+    tier: 'bronze',
+    description: '江湖游侠，徐凤年好友。虽武艺平平，但义薄云天。',
+    attributes: {
+      martial: 4,
+      strategy: 5,
+      virtue: 6,
+    },
+    loyalty: 95,
+    affection: 70,
+    level: 4,
+    tags: ['义气', '成长', '友情'],
+    specialAbility: '患难与共：与主角一同执行任务时，成功率+15%',
+    abilities: [{
+      id: 'companionship',
+      name: '患难与共',
+      description: '兄弟同心，其利断金',
+      effect: 'team_bonus_15',
+    }],
+  },
+};
