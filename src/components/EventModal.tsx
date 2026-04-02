@@ -100,7 +100,7 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 p-4"
+        className="fixed inset-0 bg-ink-deep bg-opacity-60 flex items-center justify-center z-50 p-4"
         onClick={onClose}
       >
         <motion.div
@@ -108,7 +108,7 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
-          className="bg-ink-gray border-2 border-stone-gray rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-8 card-shadow"
+          className="paper-card border-2 border-stone-gray/30 max-w-4xl w-full max-h-[90vh] overflow-y-auto p-8 card-shadow animate-paper-fade"
         >
           {/* Event Header */}
           <div className="mb-6">
@@ -116,19 +116,19 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
               <h2 className="text-3xl font-bold text-gold">{event.name}</h2>
               <button
                 onClick={onClose}
-                className="text-mist-gray hover:text-white text-2xl"
+                className="text-smoke-gray hover:text-ink-deep text-2xl transition-colors"
               >
                 ×
               </button>
             </div>
-            <div className="text-sm text-mist-gray">
+            <div className="text-sm text-smoke-gray">
               需要 {event.duration} 天 | 剩余 {event.daysRemaining} 天
             </div>
           </div>
 
           {/* Event Description */}
-          <div className="mb-6 p-4 bg-ink-black bg-opacity-50 rounded-lg border border-stone-gray">
-            <p className="text-gray-200 leading-relaxed whitespace-pre-line">
+          <div className="mb-6 p-4 bg-paper-cream rounded-sm border border-stone-gray/20">
+            <p className="text-ink-deep leading-relaxed whitespace-pre-line">
               {event.description}
             </p>
           </div>
@@ -136,10 +136,10 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
           {/* Invested Cards */}
           {event.investedCards.length > 0 && (
             <div className="mb-6">
-              <h3 className="text-lg font-semibold text-gray-200 mb-2">已投入的卡牌：</h3>
+              <h3 className="text-lg font-semibold text-ink-deep mb-2">已投入的卡牌：</h3>
               <div className="flex flex-wrap gap-2">
                 {event.investedCards.map(card => (
-                  <div key={card.id} className="px-3 py-1 bg-stone-gray rounded text-sm">
+                  <div key={card.id} className="px-3 py-1 bg-paper-cream border border-stone-gray/20 rounded-sm text-sm text-ink-deep">
                     {card.name}
                   </div>
                 ))}
@@ -167,9 +167,9 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-6 p-4 bg-jade-green bg-opacity-20 border border-jade-green rounded-lg"
+              className="mb-6 p-4 bg-jade/10 border border-jade/30 rounded-sm"
             >
-              <div className="text-lg font-semibold text-jade-green whitespace-pre-line">
+              <div className="text-lg font-semibold text-jade whitespace-pre-line">
                 {eventResult}
               </div>
             </motion.div>
@@ -178,7 +178,7 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
           {/* Event Choices */}
           {!showDiceRoll && !eventResult && (
             <div className="space-y-3">
-              <h3 className="text-xl font-semibold text-gray-200 mb-4">选择你的行动：</h3>
+              <h3 className="text-xl font-semibold text-ink-deep mb-4">选择你的行动：</h3>
               {event.choices.map(choice => {
                 const canSelect = canMeetRequirement(choice);
                 
@@ -190,20 +190,20 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
                     onClick={() => canSelect && handleChoiceSelect(choice)}
                     disabled={!canSelect}
                     className={`
-                      w-full text-left p-4 rounded-lg border-2 transition-all
+                      w-full text-left p-4 rounded-sm border-2 transition-all
                       ${canSelect
-                        ? 'border-jade-green hover:border-gold bg-ink-black bg-opacity-50 hover:bg-opacity-70 cursor-pointer'
-                        : 'border-stone-gray bg-stone-gray bg-opacity-30 cursor-not-allowed opacity-50'
+                        ? 'border-jade/40 hover:border-gold bg-paper-cream hover:bg-paper-white cursor-pointer'
+                        : 'border-stone-gray/20 bg-paper-cream/50 cursor-not-allowed opacity-50'
                       }
                     `}
                   >
-                    <div className="text-lg text-gray-200 mb-2">{choice.text}</div>
+                    <div className="text-lg text-ink-deep mb-2">{choice.text}</div>
                     
                     {choice.requirements && choice.requirements.length > 0 && (
-                      <div className="text-sm text-mist-gray">
+                      <div className="text-sm text-smoke-gray">
                         要求：
                         {choice.requirements.map((req, idx) => (
-                          <span key={idx} className={canSelect ? 'text-jade-green' : 'text-crimson-red'}>
+                          <span key={idx} className={canSelect ? 'text-jade' : 'text-vermillion'}>
                             {req.type === 'attribute' && req.attribute && (
                               ` ${req.attribute === 'martial' ? '武功' : req.attribute === 'strategy' ? '谋略' : '仁德'}≥${req.value}`
                             )}

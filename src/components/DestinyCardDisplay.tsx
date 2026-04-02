@@ -9,10 +9,10 @@ interface DestinyCardDisplayProps {
 export const DestinyCardDisplay: React.FC<DestinyCardDisplayProps> = ({ destinyCard }) => {
   const getTypeColor = (type: string) => {
     switch (type) {
-      case 'jianghu': return 'bg-jade-green';
+      case 'jianghu': return 'bg-jade';
       case 'wealth': return 'bg-gold';
-      case 'martial': return 'bg-crimson-red';
-      case 'blood': return 'bg-ink-black';
+      case 'martial': return 'bg-vermillion';
+      case 'blood': return 'bg-ink-deep';
       default: return 'bg-stone-gray';
     }
   };
@@ -48,9 +48,9 @@ export const DestinyCardDisplay: React.FC<DestinyCardDisplayProps> = ({ destinyC
         scale: 1,
         ...(isExpiring && {
           boxShadow: [
-            '0 0 20px rgba(138, 42, 42, 0.5)',
-            '0 0 40px rgba(138, 42, 42, 0.8)',
-            '0 0 20px rgba(138, 42, 42, 0.5)',
+            '0 0 20px rgba(199, 62, 29, 0.3)',
+            '0 0 40px rgba(199, 62, 29, 0.5)',
+            '0 0 20px rgba(199, 62, 29, 0.3)',
           ],
         })
       }}
@@ -63,8 +63,8 @@ export const DestinyCardDisplay: React.FC<DestinyCardDisplayProps> = ({ destinyC
         })
       }}
       className={`
-        relative p-6 rounded-lg border-2 card-shadow
-        ${getTypeColor(destinyCard.type)} bg-opacity-10
+        paper-card animate-paper-fade
+        relative p-6 border-2 card-shadow
         ${getTierColor(destinyCard.tier)}
         ${destinyCard.completed ? 'opacity-50' : ''}
       `}
@@ -72,13 +72,13 @@ export const DestinyCardDisplay: React.FC<DestinyCardDisplayProps> = ({ destinyC
       {/* Card Type Badge */}
       <div className={`
         absolute -top-3 -right-3 px-4 py-1 rounded-full text-sm font-bold
-        ${getTypeColor(destinyCard.type)} text-white shadow-lg
+        ${getTypeColor(destinyCard.type)} text-paper-white shadow-lg
       `}>
         {getTypeName(destinyCard.type)}
       </div>
 
       {/* Tier Badge */}
-      <div className="absolute -top-3 -left-3 w-8 h-8 rounded-full border-2 flex items-center justify-center bg-ink-black">
+      <div className="absolute -top-3 -left-3 w-8 h-8 rounded-full border-2 border-stone-gray/40 flex items-center justify-center bg-paper-white">
         <span className={`text-xs font-bold ${
           destinyCard.tier === 'gold' ? 'text-gold' :
           destinyCard.tier === 'silver' ? 'text-silver' :
@@ -96,29 +96,29 @@ export const DestinyCardDisplay: React.FC<DestinyCardDisplayProps> = ({ destinyC
       <div className="text-center mb-4">
         <div className={`
           text-4xl font-bold
-          ${isExpiring ? 'text-crimson-red animate-pulse' : 
+          ${isExpiring ? 'text-vermillion animate-pulse' : 
             isUrgent ? 'text-gold' : 
-            'text-gray-200'}
+            'text-ink-deep'}
         `}>
           {destinyCard.daysRemaining}
         </div>
-        <div className="text-sm text-mist-gray">天后到期</div>
+        <div className="text-sm text-smoke-gray">天后到期</div>
       </div>
 
       {/* Card Title */}
-      <h3 className="text-xl font-bold text-center mb-3 text-gray-100">
+      <h3 className="text-xl font-bold text-center mb-3 text-ink-deep">
         {destinyCard.title}
       </h3>
 
       {/* Card Description */}
-      <p className="text-sm text-gray-300 text-center mb-3 leading-relaxed">
+      <p className="text-sm text-smoke-gray text-center mb-3 leading-relaxed">
         {destinyCard.description}
       </p>
 
       {/* Requirement */}
-      <div className="mt-4 p-3 bg-ink-black bg-opacity-50 rounded border border-stone-gray">
+      <div className="mt-4 p-3 bg-paper-cream rounded border border-stone-gray/20">
         <div className="text-xs text-mist-gray mb-1">要求：</div>
-        <div className="text-sm text-gray-200">{destinyCard.requirement}</div>
+        <div className="text-sm text-ink-deep">{destinyCard.requirement}</div>
       </div>
 
       {/* Completed Badge */}
@@ -126,9 +126,9 @@ export const DestinyCardDisplay: React.FC<DestinyCardDisplayProps> = ({ destinyC
         <motion.div
           initial={{ opacity: 0, scale: 0 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-70 rounded-lg"
+          className="absolute inset-0 flex items-center justify-center bg-paper-cream bg-opacity-80 rounded-sm"
         >
-          <div className="text-3xl font-bold text-jade-green">
+          <div className="text-3xl font-bold text-jade">
             已完成
           </div>
         </motion.div>
@@ -144,7 +144,7 @@ interface DestinyCardsContainerProps {
 export const DestinyCardsContainer: React.FC<DestinyCardsContainerProps> = ({ destinyCards }) => {
   return (
     <div className="space-y-4">
-      <h2 className="text-2xl font-bold text-gold border-b border-stone-gray pb-2">
+      <h2 className="text-2xl font-bold text-gold border-b border-stone-gray/30 pb-2">
         天命卡
       </h2>
       
@@ -153,7 +153,7 @@ export const DestinyCardsContainer: React.FC<DestinyCardsContainerProps> = ({ de
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="text-center py-8 text-mist-gray"
+            className="text-center py-8 text-smoke-gray"
           >
             暂无天命卡
           </motion.div>
