@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useGameStore } from '@/stores/gameStore';
 import { AttributesPanel } from '@/components/AttributesPanel';
@@ -29,7 +29,6 @@ function App() {
     addDestinyCard,
     saveGame,
     loadGame,
-    resetGame,
   } = useGameStore();
 
   // Initialize game with some characters

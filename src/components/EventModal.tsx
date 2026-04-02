@@ -38,7 +38,7 @@ export const EventModal: React.FC<EventModalProps> = ({ event, onClose }) => {
     }
   };
 
-  const handleDiceComplete = (rolls: number[], successes: number) => {
+  const handleDiceComplete = (_rolls: number[], successes: number) => {
     if (!selectedChoice || !selectedChoice.diceCheck) return;
 
     const success = successes >= selectedChoice.diceCheck.successThreshold;
