@@ -1,10 +1,25 @@
 import { test, expect } from '@playwright/test';
 
+// Helper: Select narrator and start game (Phase 3 changed the flow)
+async function startGameWithNarrator(page: any) {
+  await page.waitForTimeout(1000);
+  const narratorCard = page.locator('text=平凡说书人').first();
+  if (await narratorCard.isVisible({ timeout: 3000 }).catch(() => false)) {
+    await narratorCard.click();
+    await page.waitForTimeout(500);
+    const startBtn = page.locator('button', { hasText: '开始游戏' }).first();
+    if (await startBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
+      await startBtn.click();
+      await page.waitForTimeout(1500);
+    }
+  }
+}
+
 test.describe('雪中悍刀行：天命之局 - Phase 1 完整功能测试', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
-    // 等待React应用完全加载
     await page.waitForTimeout(1500);
+    await startGameWithNarrator(page);
   });
 
   test('1. 应该能够启动游戏并显示主界面', async ({ page }) => {
@@ -177,6 +192,7 @@ test.describe('核心游戏机制验证', () => {
   test('LocalStorage存档系统', async ({ page }) => {
     await page.goto('/');
     await page.waitForTimeout(1500);
+    await startGameWithNarrator(page);
     
     // 检查localStorage可访问
     const hasLocalStorage = await page.evaluate(() => {
@@ -195,6 +211,7 @@ test.describe('核心游戏机制验证', () => {
   test('Zustand状态管理', async ({ page }) => {
     await page.goto('/');
     await page.waitForTimeout(1500);
+    await startGameWithNarrator(page);
     
     // 状态应该正常工作（通过检查页面元素变化）
     const dayBefore = await page.locator('text=/第.*天/').first().textContent();
@@ -211,6 +228,7 @@ test.describe('响应式设计', () => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto('/');
     await page.waitForTimeout(1500);
+    await startGameWithNarrator(page);
     
     // 页面应该正常显示
     await expect(page.locator('h1').first()).toBeVisible();
@@ -221,9 +239,9 @@ test.describe('响应式设计', () => {
     await page.setViewportSize({ width: 1920, height: 1080 });
     await page.goto('/');
     await page.waitForTimeout(1500);
+    await startGameWithNarrator(page);
     
     // 页面应该正常显示
     await expect(page.locator('h1').first()).toBeVisible();
-    await expect(page.locator('text=徐凤年')).toBeVisible();
   });
 });

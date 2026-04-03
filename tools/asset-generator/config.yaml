@@ -1,0 +1,76 @@
+# AI Asset Generator Configuration
+# For 雪中悍刀行：天命之局
+
+openai:
+  model: "dall-e-3"
+  # API key should be set via environment variable OPENAI_API_KEY
+  # or passed via --api-key argument
+
+generation:
+  # Rate limiting: DALL-E 3 allows ~5 requests/minute
+  rate_limit_rpm: 5
+  rate_limit_delay: 13  # seconds between requests (60/5 = 12, +1 buffer)
+  
+  # Image sizes per type
+  sizes:
+    character: "1024x1024"
+    event: "1792x1024"
+    background: "1792x1024"
+  
+  # Quality settings
+  quality: "hd"
+  style: "natural"
+
+output:
+  # Relative to project root
+  base_dir: "public/assets"
+  types:
+    character: "characters"
+    event: "events"
+    background: "backgrounds"
+  
+  # Always convert to WebP
+  format: "webp"
+  webp_quality: 90
+
+paths:
+  # Relative to tools/asset-generator/
+  templates_dir: "prompts"
+  characters_data: "../../src/data/characters.ts"
+  log_file: "generation_log.json"
+
+# Style anchor prefix - used in all prompts (v2 — reinforced ink-wash consistency)
+style_anchor: |
+  A single character portrait in the style of a classical Chinese ink wash painting (水墨画) on aged xuan rice paper.
+  The painting technique is WET INK ON PAPER: visible ink diffusion, wet-on-wet bleeding edges, and dry-brush 飞白 (flying white) texture on strokes.
+  Predominantly monochrome — 90% black ink gradations from deep black to pale gray wash, with the off-white paper showing through as highlights.
+  Only the faintest touch of color: muted earth tones (淡彩) like diluted ochre on skin, pale indigo on cloth, or a single vermillion accent.
+  Paper background is plain aged rice paper — warm ivory (#f0ead6) with subtle fiber texture, NO printed text, NO calligraphy, NO seal stamps, NO watermarks.
+  The figure emerges from the paper through ink washes; edges dissolve into mist and blank paper (留白).
+  Inspired by the figure painting tradition of Liang Kai (梁楷) and Ren Bonian (任伯年) — expressive, loose, scholarly.
+
+# Negative prompt elements (incorporated into prompt descriptions)
+style_negative: |
+  STRICT: absolutely no anime, no manga, no cartoon, no big eyes, no smooth digital rendering,
+  no 3D CGI, no western fantasy, no oil painting, no photorealism, no pencil sketch, no charcoal drawing,
+  no text overlay, no calligraphy text, no seal stamps, no watermarks, no writing of any kind on the image,
+  no oversaturated colors, no neon glow, no modern digital art gloss
+
+# Tier visual modifiers (v2 — ink-wash appropriate)
+tier_modifiers:
+  gold:
+    aura: "faint golden ink wash halo behind the figure suggesting legendary status"
+    background: "distant misty mountain peaks suggested by 2-3 ink wash strokes behind the figure"
+    style_prefix: "imposing legendary warrior,"
+  silver:
+    aura: "subtle cool-gray atmosphere, refined and elegant bearing"
+    background: "a few pale ink wash bamboo stalks or a crescent moon suggested in background wash"
+    style_prefix: "capable and composed figure,"
+  bronze:
+    aura: "warm earthy ink tones, grounded and humble"
+    background: "faint suggestion of a thatched roof or mountain path in lightest ink wash"
+    style_prefix: "earnest common figure,"
+  iron:
+    aura: "sparse, minimal, mostly bare paper"
+    background: "almost entirely blank paper with just a hint of ground shadow"
+    style_prefix: "ordinary person,"

@@ -1,0 +1,59 @@
+{#
+  Event Scene Illustration Prompt Template
+  事件插图 Prompt 模板
+
+  Variables:
+    - style_anchor: str
+    - style_negative: str
+    - event_id: str
+    - event_title: str
+    - event_description: str
+    - event_type: str (combat/political/journey/encounter/mystery)
+    - characters_involved: list[str] (character names in Chinese)
+    - location: str (e.g., '北凉王城', '江湖客栈', '战场')
+    - mood: str (e.g., 'tense', 'melancholic', 'triumphant')
+    - time_of_day: str (e.g., 'dawn', 'dusk', 'midnight', 'noon')
+    - weather: str (optional, e.g., 'heavy snow', 'light rain', 'clear')
+#}
+{{ style_anchor }}
+
+Narrative scene illustration for event "{{ event_title }}":
+{{ event_description }}
+
+Scene setting: {{ location }}, {{ time_of_day }}{% if weather %}, {{ weather }}{% endif %}
+
+{% if characters_involved %}Figures present: {{ characters_involved | join(' and ') }}, depicted as ink silhouettes or partial figures{% endif %}
+
+Mood: {{ mood }} — 
+{% if mood == 'tense' %}charged atmosphere with dramatic ink contrasts, sharp diagonal brushstrokes suggesting tension{% endif %}
+{% if mood == 'melancholic' %}quiet desolation, soft ink washes bleeding into paper, sparse lonely composition{% endif %}
+{% if mood == 'triumphant' %}dynamic composition with sweeping ink gestures, bold vermillion accent elements{% endif %}
+{% if mood == 'mysterious' %}heavy ink shadows, emerging forms from deep blacks, misty undefined edges{% endif %}
+
+{% if event_type == 'combat' %}
+Battle scene: figures in dynamic combat poses rendered as bold ink silhouettes,
+weapons catching light as silver lines, dust and motion blur as ink splatter effects,
+diagonal composition suggesting clash and movement
+{% elif event_type == 'political' %}
+Interior court scene: architectural elements in precise 界画 (ruler-drawn) style,
+figures in formal court robes in correct spatial hierarchy,
+warm amber lamp light against ink-black shadows
+{% elif event_type == 'journey' %}
+Travel landscape: small human figures dwarfed by vast ink-wash terrain,
+mountain path or river crossing, classical 行旅图 composition,
+strong sense of distance and solitude
+{% elif event_type == 'encounter' %}
+Dramatic meeting: two or more figures in charged proximity,
+strong eye-contact implied, space between them heavy with meaning,
+minimal but powerful composition
+{% else %}
+Atmospheric scene: evocative mood piece with suggestion of narrative,
+one or two key visual elements anchor the scene,
+emotional resonance prioritized over literal description
+{% endif %}
+
+Wide panoramic format (横幅 landscape scroll aesthetic),
+inspired by Song Dynasty 院体画 (Academy painting) narrative scrolls,
+{{ style_negative }},
+cinematic widescreen composition (16:9 ratio, 1792x1024),
+no text or calligraphy overlaid on the image

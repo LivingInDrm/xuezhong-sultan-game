@@ -107,7 +107,7 @@ export function generateDestinyCard(type?: DestinyType, tier?: CardTier): Destin
     title: cardData.title,
     description: cardData.description,
     requirement: cardData.requirement,
-    daysRemaining: 7,
+    daysRemaining: 14,
     completed: false,
   };
 }

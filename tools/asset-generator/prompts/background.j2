@@ -1,0 +1,84 @@
+{#
+  Background Illustration Prompt Template
+  背景图 Prompt 模板
+
+  Variables:
+    - style_anchor: str
+    - style_negative: str
+    - location_id: str
+    - location_name: str
+    - location_name_cn: str
+    - location_type: str (beilian_border/central_plains/jiangnan/xishu/beimang_steppe/court)
+    - season: str (spring/summer/autumn/winter)
+    - time_of_day: str (dawn/morning/noon/dusk/night)
+    - weather: str (clear/rain/snow/mist/storm)
+    - mood: str (epic/serene/desolate/mysterious/grand)
+    - notes: str (optional additional notes)
+#}
+{{ style_anchor }}
+
+Pure landscape background — no human figures —
+depicting {{ location_name_cn }} ({{ location_name }}):
+
+{% if location_type == 'beilian_border' %}
+北凉边塞 (Northern Liang Frontier): vast and desolate northern frontier landscape,
+crumbling beacon towers on snow-capped ridges, frozen river cutting through rocky gorge,
+distant northern steppes fading into blizzard haze, massive city walls of Liangzhou fortress,
+atmosphere of heroic sacrifice and frontier solitude
+{% elif location_type == 'central_plains' %}
+中原腹地 (Central Plains Heartland): rolling fertile plains under expansive sky,
+ancient walled cities with layered rooftops, willow trees lining official roads,
+prosperous but politically charged atmosphere, ink-wash spring or autumn mood
+{% elif location_type == 'jiangnan' %}
+江南水乡 (Jiangnan Water Town): classical southern Chinese landscape,
+stone bridges over gentle canals, whitewashed walls with ink-gray tile roofs,
+soft misty morning atmosphere, lotus ponds, bamboo groves, pavilions over water
+{% elif location_type == 'xishu' %}
+西蜀险峰 (Western Shu Mountain Peaks): dramatic Sichuan mountain landscape,
+near-vertical cliff faces with pine trees clinging to ledges,
+deep gorges with rushing waterfalls, cloud sea filling the valleys,
+mysterious and isolated atmosphere
+{% elif location_type == 'beimang_steppe' %}
+北莽草原 (Northern Mang Steppe): vast open grassland with dramatic sky,
+distant yurt encampments, lone eagle circling above,
+warrior horsemen as tiny silhouettes in the distance,
+raw power and alien beauty of the steppe
+{% elif location_type == 'court' %}
+庙堂朝廷 (Imperial Court Interior): magnificent palace architecture in 界画 style,
+dragon-column halls with vermillion pillars, golden lanterns casting warm light,
+court officials in formal robes as subtle background figures,
+grandeur tempered with political menace
+{% else %}
+Evocative Chinese landscape: {{ location_name_cn }},
+capturing the essential mood of this place through ink wash techniques
+{% endif %}
+
+Season: {{ season }} — 
+{% if season == 'winter' %}bare ink-stroke trees, snow rendering as pure paper white negative space, frozen stillness{% endif %}
+{% if season == 'spring' %}delicate plum blossoms or early green wash, gentle morning mist{% endif %}
+{% if season == 'summer' %}lush ink wash vegetation, dramatic thunderstorm clouds, intense contrasts{% endif %}
+{% if season == 'autumn' %}warm amber-tinged ink wash, falling leaves suggested by ink splatter, melancholic grandeur{% endif %}
+
+Time: {{ time_of_day }} — 
+{% if time_of_day == 'dawn' %}cold blue-gray light emerging, mist heavy in valleys, silhouetted peaks{% endif %}
+{% if time_of_day == 'dusk' %}amber backlight through clouds, dramatic shadow play, warm-cool contrast{% endif %}
+{% if time_of_day == 'night' %}deep ink darkness with moonlight as paper-white negative space, starless expanse{% endif %}
+{% if time_of_day == 'morning' %}soft diffused light, morning mist lifting from water surfaces{% endif %}
+{% if time_of_day == 'noon' %}harsh direct light, strong contrasts, minimal shadow{% endif %}
+
+Mood: {{ mood }}
+{% if notes %}Additional notes: {{ notes }}{% endif %}
+
+Classical 山水画 (landscape painting) composition principles:
+- 三远法 (three-distance method): tall distance (高远), deep distance (深远), level distance (平远)
+- Strong foreground elements anchor the composition (pine tree, rock formation, or architectural detail)
+- Middle ground creates depth transition
+- Far distance fades into misty 留白 negative space
+
+Inspired by: Northern Song 范宽 (Fan Kuan) "Travelers Among Mountains and Streams",
+郭熙 (Guo Xi) misty atmospheric landscapes, 马远 (Ma Yuan) corner composition
+
+{{ style_negative }},
+no figures, no text, no calligraphy overlaid,
+pure landscape for game background use,
+widescreen format (横幅), 1792x1024 resolution

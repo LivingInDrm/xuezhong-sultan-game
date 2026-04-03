@@ -6,6 +6,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=ZCOOL+XiaoWei&display=swap');
 
 @layer base {
+  :root {
+    --font-title: 'ZCOOL XiaoWei', 'Noto Serif SC', serif;
+    --font-body: 'Noto Sans SC', 'Noto Serif SC', serif;
+  }
+
   body {
     @apply bg-paper-cream text-ink-deep font-body antialiased;
     background-image: 
@@ -17,6 +22,27 @@
   
   h1, h2, h3, h4, h5, h6 {
     @apply font-title;
+  }
+
+  /* Smooth scrolling */
+  * {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(232, 224, 208, 0.5);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(120, 110, 100, 0.4);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(120, 110, 100, 0.6);
   }
 }
 
@@ -33,6 +59,12 @@
   
   .brush-divider {
     @apply h-px bg-gradient-to-r from-transparent via-stone-gray to-transparent;
+  }
+
+  /* Mobile-friendly tap targets */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
   }
 }
 
@@ -83,9 +115,17 @@
     background: radial-gradient(circle at center, transparent 0%, rgba(10, 10, 10, 0.05) 100%);
     pointer-events: none;
   }
+
+  /* Destiny card urgent state */
+  .destiny-urgent {
+    border-color: rgba(199, 62, 29, 0.6) !important;
+  }
 }
 
-/* Smooth animations */
+/* ============================================================
+   Keyframe Animations
+   ============================================================ */
+
 @keyframes ink-spread {
   from {
     opacity: 0;
@@ -110,10 +150,179 @@
   }
 }
 
+@keyframes card-flip-in {
+  from {
+    opacity: 0;
+    transform: rotateY(-30deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-20px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(1);
+  }
+}
+
+@keyframes gold-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(201, 169, 97, 0);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(201, 169, 97, 0.4);
+  }
+}
+
+@keyframes urgency-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(199, 62, 29, 0);
+    border-color: rgba(199, 62, 29, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(199, 62, 29, 0.5);
+    border-color: rgba(199, 62, 29, 0.8);
+  }
+}
+
+@keyframes dice-tumble {
+  0% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(45deg) scale(1.1); }
+  40% { transform: rotate(-30deg) scale(0.95); }
+  60% { transform: rotate(60deg) scale(1.05); }
+  80% { transform: rotate(-20deg) scale(1); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes ink-drip {
+  0% { transform: scaleY(0); transform-origin: top; opacity: 0.6; }
+  100% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+}
+
+/* Utility animation classes */
 .animate-ink-spread {
   animation: ink-spread 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .animate-paper-fade {
   animation: paper-fade-in 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-card-flip {
+  animation: card-flip-in 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.animate-float-up {
+  animation: float-up 1.4s ease-out forwards;
+}
+
+.animate-urgency-pulse {
+  animation: urgency-pulse 1.2s ease-in-out infinite;
+}
+
+.animate-gold-pulse {
+  animation: gold-pulse 2s ease-in-out infinite;
+}
+
+.animate-dice-tumble {
+  animation: dice-tumble 0.3s ease-in-out infinite;
+}
+
+/* Shimmer loading skeleton */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(232, 224, 208, 0.8) 0%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(232, 224, 208, 0.8) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ============================================================
+   Mobile Responsive Enhancements
+   ============================================================ */
+
+@media (max-width: 640px) {
+  /* Larger tap targets on mobile */
+  button, [role="button"] {
+    min-height: 40px;
+  }
+
+  /* Improve card readability on small screens */
+  .paper-card {
+    border-radius: 4px;
+  }
+
+  /* Compact attribute bars on mobile */
+  .attribute-bar-label {
+    font-size: 0.8rem;
+  }
+
+  /* Full-width modals on mobile */
+  .modal-inner {
+    border-radius: 4px 4px 0 0;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Reduce animations on mobile for performance */
+  @media (prefers-reduced-motion: no-preference) {
+    .animate-card-flip {
+      animation-duration: 0.3s;
+    }
+  }
+}
+
+/* Dark mode adjustments if needed */
+@media (prefers-color-scheme: dark) {
+  /* Keep the paper/ink aesthetic even in dark mode preference */
+  /* The game intentionally uses a paper aesthetic */
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .paper-card {
+    border-width: 2px;
+  }
+  
+  .text-smoke-gray {
+    color: #444 !important;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ink-spread,
+  .animate-paper-fade,
+  .animate-card-flip,
+  .animate-float-up,
+  .animate-urgency-pulse,
+  .animate-gold-pulse,
+  .animate-dice-tumble {
+    animation: none !important;
+  }
+  
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

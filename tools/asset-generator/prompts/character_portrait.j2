@@ -1,0 +1,50 @@
+{# 
+  Character Portrait Prompt Template v2
+  游戏角色立绘 Prompt 模板 — 强化水墨一致性
+  
+  Variables:
+    - style_anchor: str (from config)
+    - style_negative: str (from config)
+    - character_name: str
+    - character_name_cn: str
+    - tier: str (gold/silver/bronze/iron)
+    - tier_modifier: dict {aura, background, style_prefix}
+    - description: str
+    - tags: list[str]
+    - special_ability: str
+    - appearance: str (optional custom appearance notes)
+    - weapon: str (optional weapon description)
+    - costume: str (optional costume description)
+#}
+{{ style_anchor }}
+
+{{ tier_modifier.style_prefix }} half-body portrait from waist up,
+depicting a character: {{ character_name_cn }},
+{% if appearance %}{{ appearance }},{% endif %}
+{% if costume %}garments: {{ costume }},{% endif %}
+{% if weapon %}weapon: {{ weapon }},{% endif %}
+
+Character personality: {{ description }}
+
+{{ tier_modifier.aura }},
+{{ tier_modifier.background }},
+
+PAINTING TECHNIQUE (critical — this must look like a real ink painting, not digital art):
+- The entire image is rendered with BLACK INK on off-white rice paper — like a museum hanging scroll
+- Ink is applied wet: you can see where the brush loaded with ink touches paper and the ink BLEEDS outward
+- Dry brush strokes show 飞白 (flying white) — streaks of white paper visible through fast brush movement
+- Face and hands: slightly more detailed fine brushwork, but still clearly INK not pencil
+- Robes and clothing: bold sweeping wet ink strokes, loose and expressive, fabric folds shown by ink density variation
+- Hair: confident single-stroke ink lines, some thick some thin, slightly wild
+- Background: MOSTLY BARE PAPER — just the figure on paper, perhaps the faintest gray wash suggesting mist at the bottom
+- Color: ALMOST NONE — at most one tiny vermillion red accent (a sash, a hair ornament, a lip) against the monochrome ink
+- The edges of the figure DISSOLVE into the paper — no hard crop, the painting fades into blank paper on all sides
+- Overall feeling: like an ink painting by a Song dynasty master hung in a museum, NOT a digital illustration
+
+3/4 view angle, composed slightly off-center,
+generous 留白 (negative space) surrounding the figure,
+
+{{ style_negative }},
+Adult figure with mature proportions (NOT anime proportions),
+The image must be COMPLETELY CLEAN — absolutely NO text, NO Chinese characters, NO calligraphy, NO red seal stamps, NO signatures, NO watermarks, NO writing of any kind anywhere in the image. The paper must be blank except for the painted figure.
+square format 1:1 composition
